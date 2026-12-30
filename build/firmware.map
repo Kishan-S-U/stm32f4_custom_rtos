@@ -1,0 +1,128 @@
+
+Discarded input sections
+
+ .data          0x00000000        0x0 /tmp/ccozFAF6.o
+ .bss           0x00000000        0x0 /tmp/ccozFAF6.o
+ .data          0x00000000        0x0 /tmp/cc5Z5tCr.o
+ .bss           0x00000000        0x0 /tmp/cc5Z5tCr.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x08000000         0x00100000         xr
+RAM              0x20000000         0x00020000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD /tmp/ccozFAF6.o
+LOAD /tmp/cc5Z5tCr.o
+                0x20020000                        _estack = (ORIGIN (RAM) + LENGTH (RAM))
+
+.isr_vector     0x08000000       0x40
+                0x08000000                        . = ALIGN (0x4)
+ *(.isr_vector)
+ .isr_vector    0x08000000       0x40 /tmp/ccozFAF6.o
+                0x08000000                vector_table
+                0x08000040                        . = ALIGN (0x4)
+
+.text           0x08000040      0x17c
+                0x08000040                        . = ALIGN (0x4)
+ *(.text*)
+ .text          0x08000040       0x64 /tmp/ccozFAF6.o
+                0x08000040                Reset_Handler
+                0x0800009c                HardFault_Handler
+                0x0800009c                SysTick_Handler
+                0x0800009c                PendSV_Handler
+                0x0800009c                NMI_Handler
+                0x0800009c                UsageFault_Handler
+                0x0800009c                Default_Handler
+                0x0800009c                MemManage_Handler
+                0x0800009c                SVC_Handler
+                0x0800009c                BusFault_Handler
+ .text          0x080000a4       0xec /tmp/cc5Z5tCr.o
+                0x0800017a                main
+ *(.rodata*)
+ .rodata        0x08000190       0x2b /tmp/cc5Z5tCr.o
+                0x080001bc                        . = ALIGN (0x4)
+ *fill*         0x080001bb        0x1 
+                0x080001bc                        _sidata = LOADADDR (.data)
+
+.glue_7         0x080001bc        0x0
+ .glue_7        0x080001bc        0x0 linker stubs
+
+.glue_7t        0x080001bc        0x0
+ .glue_7t       0x080001bc        0x0 linker stubs
+
+.vfp11_veneer   0x080001bc        0x0
+ .vfp11_veneer  0x080001bc        0x0 linker stubs
+
+.v4_bx          0x080001bc        0x0
+ .v4_bx         0x080001bc        0x0 linker stubs
+
+.iplt           0x080001bc        0x0
+ .iplt          0x080001bc        0x0 /tmp/ccozFAF6.o
+
+.rel.dyn        0x080001bc        0x0
+ .rel.iplt      0x080001bc        0x0 /tmp/ccozFAF6.o
+
+.data           0x20000000        0x0 load address 0x080001bc
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sdata = .
+ *(.data*)
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _edata = .
+
+.igot.plt       0x20000000        0x0 load address 0x080001bc
+ .igot.plt      0x20000000        0x0 /tmp/ccozFAF6.o
+
+.bss            0x20000000        0x0 load address 0x080001bc
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sbss = .
+ *(.bss*)
+ *(COMMON)
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _ebss = .
+OUTPUT(build/firmware.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x00000000      0x22f
+ .debug_info    0x00000000      0x136 /tmp/ccozFAF6.o
+ .debug_info    0x00000136       0xf9 /tmp/cc5Z5tCr.o
+
+.debug_abbrev   0x00000000      0x19e
+ .debug_abbrev  0x00000000       0xdf /tmp/ccozFAF6.o
+ .debug_abbrev  0x000000df       0xbf /tmp/cc5Z5tCr.o
+
+.debug_aranges  0x00000000       0x40
+ .debug_aranges
+                0x00000000       0x20 /tmp/ccozFAF6.o
+ .debug_aranges
+                0x00000020       0x20 /tmp/cc5Z5tCr.o
+
+.debug_line     0x00000000      0x183
+ .debug_line    0x00000000       0x9e /tmp/ccozFAF6.o
+ .debug_line    0x0000009e       0xe5 /tmp/cc5Z5tCr.o
+
+.debug_str      0x00000000      0x17c
+ .debug_str     0x00000000      0x17c /tmp/ccozFAF6.o
+                                0x188 (size before relaxing)
+ .debug_str     0x0000017c        0x0 /tmp/cc5Z5tCr.o
+                                0x156 (size before relaxing)
+
+.comment        0x00000000       0x26
+ .comment       0x00000000       0x26 /tmp/ccozFAF6.o
+                                 0x27 (size before relaxing)
+ .comment       0x00000026        0x0 /tmp/cc5Z5tCr.o
+                                 0x27 (size before relaxing)
+
+.ARM.attributes
+                0x00000000       0x2e
+ .ARM.attributes
+                0x00000000       0x2e /tmp/ccozFAF6.o
+ .ARM.attributes
+                0x0000002e       0x2e /tmp/cc5Z5tCr.o
+
+.debug_frame    0x00000000       0xe0
+ .debug_frame   0x00000000       0x48 /tmp/ccozFAF6.o
+ .debug_frame   0x00000048       0x98 /tmp/cc5Z5tCr.o
